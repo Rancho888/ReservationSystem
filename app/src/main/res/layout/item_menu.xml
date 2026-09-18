@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:padding="10dp">
+
+    <!-- 商品图片 -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_menu_image"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        app:cardCornerRadius="6dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_menu_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="菜品图片"
+            android:scaleType="centerCrop"
+            tools:src="@android:drawable/ic_menu_gallery" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- 商品名称 -->
+    <TextView
+        android:id="@+id/tv_menu_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btn_add_to_cart"
+        app:layout_constraintStart_toEndOf="@id/cv_menu_image"
+        app:layout_constraintTop_toTopOf="@id/cv_menu_image"
+        tools:text="经典麻辣烫" />
+
+    <!-- 配料 -->
+    <TextView
+        android:id="@+id/tv_ingredients"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toStartOf="@id/btn_add_to_cart"
+        app:layout_constraintStart_toEndOf="@id/cv_menu_image"
+        app:layout_constraintTop_toBottomOf="@id/tv_menu_name"
+        tools:text="豆皮、海带、藕片、土豆、粉丝" />
+
+    <!-- 月售 -->
+    <TextView
+        android:id="@+id/tv_menu_sales"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="3dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/cv_menu_image"
+        app:layout_constraintTop_toBottomOf="@id/tv_ingredients"
+        tools:text="月售526" />
+
+    <!-- 价格 -->
+    <TextView
+        android:id="@+id/tv_menu_price"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="3dp"
+        android:textColor="@color/accent_red"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/tv_menu_sales"
+        app:layout_constraintTop_toBottomOf="@id/tv_ingredients"
+        tools:text="¥18.00" />
+
+    <!-- 加入购物车按钮 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_add_to_cart"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:paddingHorizontal="16dp"
+        android:text="加入购物车"
+        android:textSize="13sp"
+        app:backgroundTint="@color/btn_blue"
+        app:cornerRadius="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 底部分割线 -->
+    <View
+        android:id="@+id/view_divider"
+        android:layout_width="0dp"
+        android:layout_height="0.5dp"
+        android:layout_marginTop="10dp"
+        android:background="@color/divider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cv_menu_image" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

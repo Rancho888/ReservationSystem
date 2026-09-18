@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- AI头像 + 标题 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@color/white"
+            android:contentDescription="AI头像"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ai_avatar_mascot"
+            app:shapeAppearanceOverlay="@style/CircleImage" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI 点餐助手"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="告诉我你想吃什么，我来帮你推荐"
+                android:textColor="@color/accent_orange"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 输入框 -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_query"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:hint="🤖 例如：推荐辣的、想吃煲仔饭..."
+        app:boxBackgroundColor="@color/white"
+        app:boxCornerRadiusBottomEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp"
+        app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusTopStart="14dp"
+        app:boxStrokeColor="@color/accent_orange"
+        app:boxStrokeWidth="1.5dp"
+        app:counterEnabled="true"
+        app:counterMaxLength="100"
+        app:endIconMode="clear_text"
+        app:hintTextColor="@color/gray">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_query"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLength="100"
+            android:padding="16dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/gray"
+            android:textSize="15sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- 快捷标签 -->
+    <com.google.android.material.chip.ChipGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:singleLine="false">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_spicy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="false"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="🌶️ 想吃辣的"
+            android:textSize="13sp"
+            app:chipBackgroundColor="@color/white"
+            app:chipCornerRadius="20dp"
+            app:chipStrokeColor="@color/accent_orange"
+            app:chipStrokeWidth="1.5dp"
+            app:chipMinHeight="36dp"
+            app:rippleColor="#20FF9800" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_cheap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="false"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="💰 实惠推荐"
+            android:textSize="13sp"
+            app:chipBackgroundColor="@color/white"
+            app:chipCornerRadius="20dp"
+            app:chipStrokeColor="@color/accent_orange"
+            app:chipStrokeWidth="1.5dp"
+            app:chipMinHeight="36dp"
+            app:rippleColor="#20FF9800" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_quick"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checkable="false"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="⚡ 快速送达"
+            android:textSize="13sp"
+            app:chipBackgroundColor="@color/white"
+            app:chipCornerRadius="20dp"
+            app:chipStrokeColor="@color/accent_orange"
+            app:chipStrokeWidth="1.5dp"
+            app:chipMinHeight="36dp"
+            app:rippleColor="#20FF9800" />
+    </com.google.android.material.chip.ChipGroup>
+</LinearLayout>

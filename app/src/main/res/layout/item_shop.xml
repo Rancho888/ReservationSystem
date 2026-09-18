@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:padding="12dp">
+
+    <!-- 店铺图片 -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_shop_image"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        app:cardCornerRadius="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_shop_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="店铺图片"
+            android:scaleType="centerCrop"
+            tools:src="@android:drawable/ic_menu_gallery" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- 店铺名称 -->
+    <TextView
+        android:id="@+id/tv_shop_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/tv_delivery_time"
+        app:layout_constraintStart_toEndOf="@id/cv_shop_image"
+        app:layout_constraintTop_toTopOf="@id/cv_shop_image"
+        tools:text="老王麻辣烫" />
+
+    <!-- 配送时长（右上角） -->
+    <TextView
+        android:id="@+id/tv_delivery_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="8dp"
+        android:textColor="@color/primary_blue"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_shop_name"
+        tools:text="约30分钟" />
+
+    <!-- 月售 -->
+    <TextView
+        android:id="@+id/tv_monthly_sales"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:layout_constraintStart_toEndOf="@id/cv_shop_image"
+        app:layout_constraintTop_toBottomOf="@id/tv_shop_name"
+        tools:text="月售1586" />
+
+    <!-- 起送/配送费 -->
+    <TextView
+        android:id="@+id/tv_delivery_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:layout_constraintStart_toEndOf="@id/cv_shop_image"
+        app:layout_constraintTop_toBottomOf="@id/tv_monthly_sales"
+        tools:text="起送¥20 | 配送费¥3" />
+
+    <!-- 福利标签行 -->
+    <LinearLayout
+        android:id="@+id/ll_welfare"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@id/cv_shop_image"
+        app:layout_constraintStart_toEndOf="@id/cv_shop_image"
+        app:layout_constraintTop_toBottomOf="@id/tv_delivery_info"
+        app:layout_constraintVertical_bias="0.0">
+
+        <TextView
+            android:id="@+id/tv_welfare_tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_welfare_tag"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="1dp"
+            android:text="福利"
+            android:textColor="@color/white"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tv_welfare_desc"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/welfare_red"
+            android:textSize="12sp"
+            tools:text="新用户首单立减5元" />
+    </LinearLayout>
+
+    <!-- 底部分割线 -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="@color/divider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cv_shop_image" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
